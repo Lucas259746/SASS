@@ -1,0 +1,7 @@
+@mixin absolute-pos($w, $h, $l, $t) {
+  position: absolute;
+  width: $w;
+  height: $h;
+  left: $l;
+  top: $t;
+}

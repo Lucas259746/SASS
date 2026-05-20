@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-main;
+  background: $color-bg;
+  overflow-x: hidden;
+}
+
+.main-container {
+  position: relative;
+  width: 1440px;
+  height: 3000px; // Calé précisément sur la hauteur totale de ton Figma
+  margin: 0 auto;
+  background: $color-bg;
+}

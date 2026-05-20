@@ -1,0 +1,191 @@
+/* --- Section Footer (Rectangle 7) --- */
+.footer {
+  // Rectangle 7 : Sa position absolue globale sur la page
+  @include absolute-pos(1440px, 555px, 0px, 2445px);
+  background: #000000;
+  color: #ffffff;
+  font-family: "Noto Sans Thai", sans-serif;
+  overflow: hidden;
+
+  // Positionnement des 4 colonnes de liens
+  // Le "top: 42px" correspond au calcul exact (2487px du texte - 2445px du haut du footer)
+  .footer-col {
+    position: absolute;
+    width: 300px;
+    height: 125px;
+    top: 42px;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 36px;
+
+    strong {
+      font-weight: 600;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 20px; // Légèrement réduit pour que les listes respirent dans les 125px de hauteur
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // Positionnement horizontal strict des colonnes (coordonnées Figma de gauche)
+  .footer-about {
+    left: 40px;
+  }
+  .footer-games {
+    left: 380px;
+  }
+  .footer-company {
+    left: 720px;
+  }
+  .footer-support {
+    left: 1060px;
+  }
+
+  // Lignes de séparation (Calculées en relatif : Top Figma - 2445px)
+  .footer-line {
+    position: absolute;
+    width: 850px;
+    height: 0px;
+    left: 295px;
+    opacity: 0.5;
+    border: 3px solid #c5c5c5;
+  }
+  .line-1 {
+    top: 250px;
+  } // 2695px - 2445px
+  .line-2 {
+    top: 430px;
+  } // 2875px - 2445px
+
+  // Bloc Newsletter intermédiaire
+  .footer-newsletter {
+    position: absolute;
+    width: 1440px;
+    height: 100px;
+    left: 0px;
+    top: 250px; // Aligné directement sur la Line 1
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .newsletter-title {
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 27px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      position: absolute;
+      top: 84px; // Calé pour atteindre précisément le top 2779px global de Figma
+      left: 581px;
+      gap: 19px;
+    }
+
+    // Input "Enter your email" (Group 26)
+    .input-group-email {
+      width: 160px;
+      height: 30px;
+
+      input {
+        width: 100%;
+        height: 100%;
+        background: #0a0137;
+        border: 2px solid #a7a7a7;
+        border-radius: 5px;
+        color: #ffffff;
+        font-family: "Noto Sans Thai", sans-serif;
+        font-weight: 400;
+        font-size: 10px;
+        padding-left: 10px;
+
+        &::placeholder {
+          color: #ffffff;
+          opacity: 0.8;
+        }
+      }
+    }
+
+    // Bouton "Subscribe" (Group 27)
+    .btn-subscribe {
+      width: 95px;
+      height: 30px;
+      background: #e7e7e7;
+      border: none;
+      border-radius: 5px;
+      color: #000000;
+      font-family: "Noto Sans Thai", sans-serif;
+      font-weight: 400;
+      font-size: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: #ffffff;
+      }
+    }
+  }
+
+  // Ligne finale de Copyright (Calculée en relatif : 2895px - 2445px = 450px)
+  .footer-bottom {
+    position: static;
+
+    .copyright {
+      @include absolute-pos(346px, 29px, 31px, 450px);
+      font-style: normal;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 21px;
+      display: flex;
+      align-items: center;
+    }
+
+    .credits {
+      @include absolute-pos(237px, 29px, 601px, 450px);
+      font-style: normal;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 21px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-legal-links {
+      position: absolute;
+      top: 450px;
+      right: 40px;
+      display: flex;
+      gap: 14px;
+
+      a {
+        color: #ffffff;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 21px;
+        text-decoration-line: underline;
+      }
+    }
+  }
+}

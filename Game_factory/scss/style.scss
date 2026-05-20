@@ -1,0 +1,9 @@
+// 1. Configuration globale
+@import "variables";
+@import "mixins";
+@import "base";
+
+// 2. Modules / Composants de la page
+@import "header";
+@import "sections";
+@import "footer";

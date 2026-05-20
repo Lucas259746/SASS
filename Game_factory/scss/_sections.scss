@@ -1,0 +1,418 @@
+/* --- Section Hero --- */
+.hero-section {
+  @include absolute-pos(1440px, 500px, 0px, 100px);
+  background: $color-bg-gray;
+
+  .hero-title {
+    @include absolute-pos(400px, 100px, 100px, 156px);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 54px;
+    color: $color-black;
+  }
+
+  .hero-desc {
+    @include absolute-pos(400px, 100px, 100px, 308px);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 27px;
+    color: $color-black;
+  }
+
+  .btn-play {
+    @include absolute-pos(157px, 40px, 100px, 460px);
+    background: $color-black;
+    color: $color-white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .btn-learn {
+    @include absolute-pos(157px, 40px, 271px, 459px);
+    background: $color-black;
+    color: $color-white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .hero-image {
+    @include absolute-pos(600px, 400px, 740px, 50px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+/* --- Section Featured Games (Rectangle 3) --- */
+.featured-games {
+  @include absolute-pos(1440px, 600px, 0px, 650px);
+  background: #ffffff;
+  font-family: "Noto Sans Thai", sans-serif;
+  color: #000000;
+  overflow: hidden;
+
+  // Titre principal (640px - 650px = -10px -> ajusté à 10px pour respecter la hauteur)
+  .games-title {
+    @include absolute-pos(400px, 100px, 520px, 10px);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  // Description sous le titre (740px - 650px = 90px)
+  .games-desc {
+    @include absolute-pos(1000px, 100px, 220px, 90px);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 27px;
+    text-align: center;
+  }
+
+  // Conteneur horizontal des fiches de jeux (840px - 650px = 190px)
+  .games-container {
+    position: absolute;
+    top: 190px;
+    left: 0;
+    width: 1440px;
+    height: 350px;
+  }
+
+  // Structure générique des cartes de jeux (Rectangle 5)
+  .game-card {
+    position: absolute;
+    width: 250px;
+    height: 350px;
+    background: #ffffff;
+    box-shadow: 0px 4px 4px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // Image de couverture du jeu (Coordonnées Figma locales relatives)
+    .game-cover {
+      position: absolute;
+      width: 250px;
+      height: 150px;
+      top: 0;
+      left: 0;
+      border-radius: 5px 5px 0px 0px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    // Zone de texte (990px - 840px = 150px de top local)
+    .game-info {
+      position: absolute;
+      width: 230px;
+      height: 130px;
+      top: 155px;
+      left: 10px;
+      text-align: left;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        margin-bottom: 4px;
+      }
+
+      .description {
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 15px;
+        color: #333333;
+        margin-bottom: 6px;
+      }
+
+      // Formatage des petites métadonnées (Note, Joueurs, Date)
+      .game-meta {
+        display: flex;
+        gap: 8px;
+        font-size: 10px;
+        font-weight: 600;
+        color: #555555;
+      }
+    }
+
+    // Bouton d'action "Play now" / "Learn more" (1133px - 840px = 293px de top local)
+    .btn-game {
+      @include absolute-pos(
+        157px,
+        40px,
+        46px,
+        293px
+      ); // left: (250px - 157px) / 2 = 46px pour centrer parfaitement
+      background: #000000;
+      border-radius: 5px;
+      color: #ffffff;
+      text-decoration: none;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #333333;
+      }
+    }
+  }
+
+  // Positionnements horizontaux (X) stricts selon vos spécifications
+  .card-mystic {
+    left: 245px;
+  }
+  .card-cyber {
+    left: 595px;
+  }
+  .card-ocean {
+    left: 945px;
+  }
+
+  // Assignations des arrières-plans d'images (Chemins préservés et noms exacts)
+  .cover-mystic {
+    background-image: url("../images/Mystic Realms.jpg");
+  }
+  .cover-cyber {
+    background-image: url("../images/Cyber Hunters.jpg");
+  }
+  .cover-ocean {
+    background-image: url("../images/Ocean Depths.jpg");
+  }
+}
+
+/* --- Section Meet Our Team (Rectangle 4) --- */
+.team-section {
+  @include absolute-pos(1440px, 600px, 0px, 1250px);
+  background: #f3f3f3;
+  font-family: "Noto Sans Thai", sans-serif;
+  color: #000000;
+  overflow: hidden;
+
+  // Titre principal de la section (1290px - 1250px = 40px)
+  .team-title {
+    @include absolute-pos(400px, 100px, 520px, 40px);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  // Descriptif de la section (1390px - 1250px = 140px)
+  .team-desc {
+    @include absolute-pos(100px, 100px, 220px, 140px);
+    width: 1000px;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 27px;
+    text-align: center;
+  }
+
+  // Conteneur global positionné au début de la ligne des cartes (1440px - 1250px = 190px)
+  .team-container {
+    position: absolute;
+    top: 190px;
+    left: 0;
+    width: 1440px;
+    height: 350px;
+  }
+
+  // Structure commune à chaque carte de membre (Rectangle 5)
+  .member-card {
+    position: absolute;
+    width: 200px;
+    height: 350px;
+    background: #ffffff;
+    box-shadow: 0px 4px 4px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // Photos de profil (Calculé par rapport au haut du composant : 1465px - 1440px = 25px)
+    .member-avatar {
+      position: absolute;
+      width: 85px;
+      height: 85px;
+      top: 25px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    // Bloc texte contenant le Nom, Rôle et Description (1590px - 1440px = 150px)
+    .member-info {
+      position: absolute;
+      width: 184px;
+      height: 150px;
+      top: 130px;
+      text-align: left;
+
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        line-height: 20px;
+      }
+
+      .role {
+        font-size: 12px;
+        font-weight: 500;
+        color: #555555;
+        margin-bottom: 6px;
+        line-height: 16px;
+      }
+
+      .description {
+        font-size: 9.5px;
+        font-weight: 500;
+        line-height: 13px;
+        color: #333333;
+      }
+    }
+
+    // Badges / Tags de compétences (1720px - 1440px = 280px)
+    .member-tags {
+      position: absolute;
+      top: 278px;
+      width: 184px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+
+      &.grid-special {
+        top: 302px; // Ajustement spécifique pour équilibrer la fiche de Mike Moreau
+      }
+
+      .tag {
+        width: 73px;
+        height: 20px;
+        background: #d9d9d9;
+        border-radius: 10px;
+        font-size: 8px;
+        font-weight: 500;
+        line-height: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #000000;
+        white-space: nowrap;
+      }
+    }
+
+    // Icônes de contact ✉️ 💼 (1772px - 1440px = 332px)
+    .member-contact {
+      position: absolute;
+      width: 69px;
+      height: 18px;
+      top: 326px;
+      left: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 21px;
+      color: #000000;
+    }
+  }
+
+  // Positionnement horizontal (X) de chaque colonne selon Figma
+  .block-alex {
+    left: 120px;
+  }
+  .block-maya {
+    left: 370px;
+  }
+  .block-jordan {
+    left: 620px;
+  }
+  .block-sam {
+    left: 870px;
+  }
+  .block-mike {
+    left: 1120px;
+  }
+
+  // Assignation des arrière-plans d'images exacts fournis par le Figma
+  .avatar-alex {
+    background-image: url("../images/alex.png");
+  }
+  .avatar-maya {
+    background-image: url("../images/maya.png");
+  }
+  .avatar-jordan {
+    background-image: url("../images/jordan.png");
+  }
+  .avatar-sam {
+    background-image: url("../images/sam.png");
+  }
+  .avatar-mike {
+    background-image: url("../images/mike.png");
+  }
+}
+
+/* --- Section Fin de Main (Grand Logo + Descriptif long) --- */
+.main-closing {
+  // Conteneur virtuel pour encapsuler le positionnement des éléments
+  position: static;
+
+  // Firefly_un logo noire, prune et blanc (Image bas de page)
+  .closing-logo {
+    @include absolute-pos(
+      350px,
+      350px,
+      100px,
+      2000px
+    ); // Ajusté à gauche pour équilibrer avec le texte à droite
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  // Grand bloc de texte "At Game Factory Studios..."
+  .closing-text {
+    @include absolute-pos(800px, 600px, 600px, 1950px);
+    font-family: "Noto Sans Thai", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 36px;
+    color: #000000;
+    text-align: left;
+  }
+}

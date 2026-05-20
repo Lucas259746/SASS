@@ -1,0 +1,40 @@
+.header {
+  @include absolute-pos(1440px, 100px, 0px, 0px);
+  background: $color-white;
+
+  .logo {
+    @include absolute-pos(400px, 100px, 127px, 0px);
+    display: flex;
+    align-items: center;
+  }
+
+  // On crée un groupe pour les liens afin qu'ils ne se chevauchent jamais
+  .nav-menu {
+    position: absolute;
+    top: 30px;
+    left: 1005px; // Point de départ de "Games"
+    display: flex;
+    gap: 20px; // Espace constant entre Games, Team et About
+
+    a {
+      width: auto; // Laisse le texte définir la largeur
+      height: 40px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: $color-black;
+    }
+  }
+
+  // Le bouton Contact reste à sa place fixe
+  .btn-contact {
+    @include absolute-pos(100px, 40px, 1300px, 29px);
+    background: $color-black;
+    color: $color-white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+}
